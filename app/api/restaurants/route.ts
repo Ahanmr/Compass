@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Restaurant } from '@/types';
+import { isDemoMode, logDemoMessage } from '@/lib/demo-data/demo-helpers';
+import { MOCK_RESTAURANTS } from '@/lib/demo-data/mock-data';
 
 const GOOGLE_PLACES_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -31,6 +33,32 @@ export async function GET(request: NextRequest) {
         { error: 'Latitude and longitude are required' },
         { status: 400 }
       );
+    }
+
+    // Demo mode: return mock data
+    if (isDemoMode()) {
+      logDemoMessage();
+
+      // Recalculate distances based on provided location
+      const restaurants: Restaurant[] = MOCK_RESTAURANTS.map(restaurant => {
+        const distance = calculateDistance(
+          parseFloat(lat),
+          parseFloat(lng),
+          restaurant.geometry.location.lat,
+          restaurant.geometry.location.lng
+        );
+
+        return {
+          ...restaurant,
+          distance: parseFloat(distance.toFixed(2))
+        };
+      }).sort((a, b) => b.rating - a.rating);
+
+      return NextResponse.json({
+        restaurants,
+        total: restaurants.length,
+        demo: true
+      });
     }
 
     if (!GOOGLE_PLACES_API_KEY) {

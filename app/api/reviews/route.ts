@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { analyzeReviews } from '@/lib/nlp-service';
+import { isDemoMode, logDemoMessage } from '@/lib/demo-data/demo-helpers';
+import { MOCK_DETAILS, MOCK_REVIEWS } from '@/lib/demo-data/mock-data';
 
 const GOOGLE_PLACES_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -13,6 +15,45 @@ export async function GET(request: NextRequest) {
         { error: 'Place ID is required' },
         { status: 400 }
       );
+    }
+
+    // Demo mode: return mock data
+    if (isDemoMode()) {
+      logDemoMessage();
+
+      const details = MOCK_DETAILS[placeId];
+      const reviews = MOCK_REVIEWS[placeId] || [];
+
+      if (!details) {
+        return NextResponse.json(
+          { error: 'Restaurant not found in demo data' },
+          { status: 404 }
+        );
+      }
+
+      // Analyze reviews using NLP
+      let analysis = null;
+      if (reviews.length > 0) {
+        analysis = analyzeReviews(reviews);
+      }
+
+      return NextResponse.json({
+        details: {
+          name: details.name,
+          rating: details.rating,
+          user_ratings_total: details.user_ratings_total,
+          formatted_address: details.formatted_address,
+          formatted_phone_number: details.formatted_phone_number,
+          website: details.website,
+          opening_hours: details.opening_hours,
+          photos: details.photos || [],
+          types: details.types || [],
+          price_level: details.price_level
+        },
+        reviews,
+        analysis,
+        demo: true
+      });
     }
 
     if (!GOOGLE_PLACES_API_KEY) {

@@ -3,6 +3,7 @@
 import { Restaurant } from '@/types';
 import { Star, MapPin, Users, DollarSign, Clock } from 'lucide-react';
 import Image from 'next/image';
+import { getDemoImageUrl } from '@/lib/demo-data/demo-helpers';
 
 interface RestaurantCardProps {
   restaurant: Restaurant;
@@ -11,6 +12,11 @@ interface RestaurantCardProps {
 
 export default function RestaurantCard({ restaurant, onClick }: RestaurantCardProps) {
   const getPhotoUrl = (photoReference: string, maxWidth: number = 400) => {
+    // Check if it's a demo photo reference
+    if (photoReference.startsWith('demo_')) {
+      return getDemoImageUrl(photoReference);
+    }
+
     const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
     return `https://maps.googleapis.com/maps/api/place/photo?maxwidth=${maxWidth}&photo_reference=${photoReference}&key=${apiKey}`;
   };

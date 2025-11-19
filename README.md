@@ -2,6 +2,16 @@
 
 A modern, full-stack web application that helps users discover top-rated restaurants near any location with AI-powered review insights. Built with Next.js, TypeScript, Tailwind CSS, and Google Places API.
 
+## 🎭 Try the Demo!
+
+**No API key needed!** Run the app immediately with pre-loaded demo data:
+
+```bash
+npm install && npm run dev
+```
+
+The app automatically runs in demo mode with 6 restaurants in San Francisco, complete with reviews and AI-powered dish analysis. See [DEMO.md](DEMO.md) for details.
+
 ## Features ✨
 
 - **Location-Based Search**: Enter any address or use your current location to find nearby restaurants
@@ -30,6 +40,10 @@ A modern, full-stack web application that helps users discover top-rated restaur
 
 ## Prerequisites 📋
 
+### For Demo Mode (Recommended for First-Time Users)
+- Node.js 18+ and npm only
+
+### For Production Use with Real Data
 - Node.js 18+ and npm
 - Google Cloud Platform account
 - Google Maps API Key with the following APIs enabled:
@@ -38,6 +52,23 @@ A modern, full-stack web application that helps users discover top-rated restaur
   - Geocoding API
 
 ## Getting Started 🚀
+
+### Quick Start (Demo Mode)
+
+Try the app instantly without any API setup:
+
+```bash
+git clone <repository-url>
+cd Compass
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) and explore the demo with 6 restaurants!
+
+For more details, see [DEMO.md](DEMO.md).
+
+### Production Setup (Real Google Places Data)
 
 ### 1. Clone the Repository
 

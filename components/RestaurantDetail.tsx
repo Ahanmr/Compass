@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { RestaurantDetails, Review, ReviewAnalysis } from '@/types';
 import { X, Star, Phone, Globe, MapPin, Clock, Loader2, ThumbsUp, ThumbsDown, Minus, TrendingUp } from 'lucide-react';
 import Image from 'next/image';
+import { getDemoImageUrl } from '@/lib/demo-data/demo-helpers';
 
 interface RestaurantDetailProps {
   placeId: string;
@@ -42,6 +43,11 @@ export default function RestaurantDetail({ placeId, onClose }: RestaurantDetailP
   }, [placeId]);
 
   const getPhotoUrl = (photoReference: string, maxWidth: number = 800) => {
+    // Check if it's a demo photo reference
+    if (photoReference.startsWith('demo_')) {
+      return getDemoImageUrl(photoReference);
+    }
+
     const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
     return `https://maps.googleapis.com/maps/api/place/photo?maxwidth=${maxWidth}&photo_reference=${photoReference}&key=${apiKey}`;
   };
